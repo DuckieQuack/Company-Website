@@ -1,94 +1,593 @@
-  <div id="approach" class="band-sage">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Our guiding philosophy</h2>
-        <p>A supportive structure designed to bring order, balance, and sustainability to every project.</p>
-      </div>
-      <div class="float-box">
-        <h3>Corporate Profile &amp; Mission</h3>
-        <p>Wahull LLC brings together creative freedom and quiet operational discipline. By centralizing financial tracking, compliance, and logistics, we allow each operating division to focus wholeheartedly on its craft and community.</p>
-        <p>Our commitment is to build welcoming, enduring brands while maintaining transparent governance and direct commerce capabilities.</p>
-        <a href="#divisions" class="link-arrow">View operating divisions &rarr;</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wahull LLC | Calm, Structured Oversight</title>
+  <meta name="description" content="Wahull LLC brings together creative freedom and quiet operational discipline across entertainment, brand stewardship, and direct commerce." />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --spruce-dark: #1E352F;
+      --spruce: #26423B;
+      --spruce-light: #35584F;
+      --alabaster: #F8F7F3;
+      --sage: #E7EDE9;
+      --sage-border: #D1DDD6;
+      --text-main: #1F2926;
+      --text-muted: #52635E;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--alabaster);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--spruce-dark);
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      background-color: var(--alabaster);
+      border-bottom: 1px solid var(--sage-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--spruce-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .brand img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-fallback {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background-color: var(--spruce);
+      color: var(--alabaster);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--spruce-dark);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--spruce);
+      color: var(--alabaster);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--spruce-dark);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--spruce);
+      color: var(--spruce);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--spruce);
+      color: var(--alabaster);
+    }
+
+    .btn-light {
+      background-color: var(--alabaster);
+      color: var(--spruce-dark);
+    }
+
+    .btn-light:hover {
+      background-color: var(--sage);
+    }
+
+    .btn-outline-light {
+      border: 1.5px solid rgba(248, 247, 243, 0.45);
+      color: var(--alabaster);
+      background: transparent;
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(248, 247, 243, 0.12);
+      border-color: var(--alabaster);
+    }
+
+    /* Alternating Color Bands */
+    .band-alabaster {
+      background-color: var(--alabaster);
+      padding: 96px 0;
+    }
+
+    .band-sage {
+      background-color: var(--sage);
+      padding: 96px 0;
+      border-top: 1px solid var(--sage-border);
+      border-bottom: 1px solid var(--sage-border);
+    }
+
+    .band-spruce {
+      background-color: var(--spruce);
+      color: var(--alabaster);
+      padding: 96px 0;
+    }
+
+    .band-spruce h2,
+    .band-spruce h3 {
+      color: var(--alabaster);
+    }
+
+    .band-spruce p {
+      color: #D7E2DD;
+    }
+
+    /* Hero / Philosophy Section */
+    .hero {
+      padding: 108px 0 96px;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--spruce-light);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .profile-box {
+      background-color: var(--white);
+      border: 1px solid var(--sage-border);
+      border-left: 4px solid var(--spruce);
+      border-radius: 8px;
+      padding: 32px;
+      margin-top: 36px;
+    }
+
+    .profile-box h2 {
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    .profile-box p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      margin-bottom: 16px;
+    }
+
+    .profile-box p:last-of-type {
+      margin-bottom: 24px;
+    }
+
+    .text-link {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--spruce);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Section Headers */
+    .section-header {
+      max-width: 640px;
+      margin-bottom: 52px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+
+    /* Divisions Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background-color: var(--alabaster);
+      border: 1px solid var(--sage-border);
+      border-radius: 10px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(30, 53, 47, 0.06);
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--spruce-light);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+    }
+
+    /* Inquiry & Corporate Notice Band */
+    .cta-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(248, 247, 243, 0.16);
+    }
+
+    .cta-text {
+      max-width: 580px;
+    }
+
+    .cta-text h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .corporate-notice {
+      padding-top: 32px;
+      font-size: 0.9rem;
+      color: #C5D3CD;
+      max-width: 860px;
+    }
+
+    .corporate-notice strong {
+      color: var(--alabaster);
+    }
+
+    /* Structured Footer */
+    footer {
+      background-color: var(--spruce-dark);
+      color: #C5D3CD;
+      padding: 72px 0 40px;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand {
+      color: var(--alabaster);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .footer-desc {
+      max-width: 320px;
+      line-height: 1.6;
+      color: #AFC1B9;
+    }
+
+    footer h4 {
+      color: var(--alabaster);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+
+    footer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    footer a:hover {
+      color: var(--alabaster);
+    }
+
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: #93A89F;
+    }
+
+    @media (max-width: 860px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      nav ul {
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .nav-hide-mobile {
+        display: none;
+      }
+      .band-alabaster, .band-sage, .band-spruce {
+        padding: 68px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="Wahull LLC Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+        <span class="brand-fallback" style="display:none;">W</span>
+        <span>WAHULL LLC</span>
+      </a>
+      <nav>
+        <ul>
+          <li class="nav-hide-mobile"><a href="#philosophy">Philosophy</a></li>
+          <li class="nav-hide-mobile"><a href="#divisions">Divisions</a></li>
+          <li class="nav-hide-mobile"><a href="#governance">Governance</a></li>
+          <li><a href="https://myshopify.com" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.88rem;">Official Storefront</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Philosophy & Corporate Profile (Alabaster Band) -->
+  <section id="philosophy" class="band-alabaster hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="eyebrow">Our Guiding Philosophy</span>
+        <h1>A supportive structure designed to bring order, balance, and sustainability to every project.</h1>
+        <div class="profile-box">
+          <h2>Corporate Profile &amp; Mission</h2>
+          <p>
+            Wahull LLC brings together creative freedom and quiet operational discipline. By centralizing financial tracking, compliance, and logistics, we allow each operating division to focus wholeheartedly on its craft and community.
+          </p>
+          <p>
+            Our commitment is to build welcoming, enduring brands while maintaining transparent governance and direct commerce capabilities.
+          </p>
+          <a href="#divisions" class="text-link">View operating divisions &rarr;</a>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="divisions" class="band-spruce">
-    <div class="wrap">
-      <h2>Operating divisions &amp; resources</h2>
-      <div class="cards-3">
-        <div class="tile">
+  <!-- Operating Divisions & Resources (Sage Band) -->
+  <section id="divisions" class="band-sage">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Platform</span>
+        <h2>Operating divisions &amp; resources</h2>
+      </div>
+
+      <div class="grid-3">
+        <!-- Card 1 -->
+        <div class="card">
           <div>
-            <div class="tag">Entertainment</div>
+            <span class="card-tag">Entertainment</span>
             <h3>Entertainment &amp; Media Operations</h3>
             <p>Full-service support for live performances, recording production, and artist management.</p>
           </div>
-          <a href="mailto:wahull.ent@https://gmail.com" class="tile-cta">Inquire Now</a>
-        </div>
-        <div class="tile" id="store">
           <div>
-            <div class="tag">Commerce</div>
+            <a href="mailto:wahull.ent@https://gmail.com" class="btn btn-outline">Inquire Now</a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div>
+            <span class="card-tag">Commerce</span>
             <h3>Products &amp; Branded Goods</h3>
             <p>Direct-to-consumer merchandise, apparel, and official releases through our dedicated storefront.</p>
           </div>
-          <a href="#store" class="tile-cta">Visit Products Store</a>
-        </div>
-        <div class="tile">
           <div>
-            <div class="tag">Governance</div>
+            <a href="https://myshopify.com" target="_blank" rel="noopener" class="btn btn-outline">Visit Products Store</a>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div>
+            <span class="card-tag">Governance</span>
             <h3>Accounting &amp; Brand Licensing</h3>
             <p>Structured financial oversight, IP protection, and administrative management for affiliated entities.</p>
           </div>
-          <a href="mailto:wahull.ent@https://gmail.com" class="tile-cta">Connect With Us</a>
+          <div>
+            <a href="mailto:wahull.ent@https://gmail.com" class="btn btn-outline">Connect With Us</a>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="contact" class="cta-sec">
-    <div class="wrap">
-      <h2>Have a question or inquiry?</h2>
-      <p>Reach out directly to our team for partnership discussions, brand licensing, or general support.</p>
-      <a href="mailto:wahull.ent@gmail.com" class="btn-spruce">Email Corporate Office</a>
-      <a href="#store" class="btn-outline">Browse Official Store</a>
-    </div>
-  </div>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="notice">
-        <strong>Corporate Notice:</strong> Wahull LLC serves as the parent holding and management entity overseeing owned brands, entertainment operations, and retail divisions. All trademarks and media assets belong to Wahull LLC or its respective subsidiaries.
+  <!-- Inquiry & Corporate Notice (Spruce Band) -->
+  <section id="governance" class="band-spruce">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-text">
+          <h2>Have a question or inquiry?</h2>
+          <p>Reach out directly to our team for partnership discussions, brand licensing, or general support.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="mailto:wahull.ent@gmail.com" class="btn btn-light">Email Corporate Office</a>
+          <a href="https://myshopify.com" target="_blank" rel="noopener" class="btn btn-outline-light">Browse Official Store</a>
+        </div>
       </div>
-      <div class="foot-grid">
+
+      <div class="corporate-notice">
+        <p>
+          <strong>Corporate Notice:</strong> Wahull LLC serves as the parent holding and management entity overseeing owned brands, entertainment operations, and retail divisions. All trademarks and media assets belong to Wahull LLC or its respective subsidiaries.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Structured Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
         <div>
-          <div style="font-weight: 700; color: var(--text-cream); font-size: 16px; margin-bottom: 10px;">WAHULL LLC</div>
-          <p style="font-size: 12px; color: #9EB0AB; max-width: 250px;">Calm, structured oversight across entertainment, brand stewardship, and direct commerce.</p>
+          <span class="footer-brand">WAHULL LLC</span>
+          <p class="footer-desc">
+            Calm, structured oversight across entertainment, brand stewardship, and direct commerce.
+          </p>
         </div>
+
         <div>
           <h4>Divisions</h4>
           <ul>
             <li><a href="#divisions">Entertainment</a></li>
             <li><a href="#divisions">Products &amp; Retail</a></li>
-            <li><a href="#platform">Brand Stewardship</a></li>
+            <li><a href="#governance">Brand Stewardship</a></li>
           </ul>
         </div>
+
         <div>
           <h4>Company</h4>
           <ul>
-            <li><a href="#platform">Platform</a></li>
-            <li><a href="#approach">Philosophy</a></li>
-            <li><a href="#approach">Governance</a></li>
+            <li><a href="#divisions">Platform</a></li>
+            <li><a href="#philosophy">Philosophy</a></li>
+            <li><a href="#governance">Governance</a></li>
           </ul>
         </div>
+
         <div>
           <h4>Contact</h4>
           <ul>
             <li><a href="mailto:wahull.ent@gmail.com">wahull.ent@gmail.com</a></li>
-            <li><a href="#store">Official Storefront</a></li>
+            <li><a href="https://myshopify.com" target="_blank" rel="noopener">Official Storefront</a></li>
           </ul>
         </div>
       </div>
-      <div class="foot-bottom">
+
+      <div class="footer-bottom">
         <span>&copy; 2026 Wahull LLC. All Rights Reserved.</span>
         <span>wahull.ent@gmail.com</span>
       </div>
