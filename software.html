@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Management Software | Wahull LLC</title>
+  <meta name="description" content="Explore management software platforms, enterprise tools, and direct downloads from Wahull LLC." />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --spruce-dark: #1E352F;
+      --spruce: #26423B;
+      --spruce-light: #35584F;
+      --alabaster: #F8F7F3;
+      --sage: #E7EDE9;
+      --sage-border: #D1DDD6;
+      --text-main: #1F2926;
+      --text-muted: #52635E;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--alabaster);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--spruce-dark);
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--alabaster);
+      border-bottom: 1px solid var(--sage-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 128px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--spruce-dark);
+    }
+
+    .brand img {
+      height: 110px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-fallback {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      background-color: var(--spruce);
+      color: var(--alabaster);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--spruce-dark);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--spruce);
+      color: var(--alabaster);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--spruce-dark);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--spruce);
+      color: var(--spruce);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--spruce);
+      color: var(--alabaster);
+    }
+
+    /* Bands */
+    .band-alabaster {
+      background-color: var(--alabaster);
+      padding: 80px 0;
+    }
+
+    .band-sage {
+      background-color: var(--sage);
+      padding: 88px 0;
+      border-top: 1px solid var(--sage-border);
+      border-bottom: 1px solid var(--sage-border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--spruce-light);
+      margin-bottom: 12px;
+    }
+
+    .page-header {
+      max-width: 720px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .page-header p {
+      font-size: 1.06rem;
+      color: var(--text-muted);
+    }
+
+    /* Software Cards */
+    .software-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+    }
+
+    .software-card {
+      background-color: var(--white);
+      border: 1px solid var(--sage-border);
+      border-radius: 10px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 20px rgba(30, 53, 47, 0.04);
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--spruce-light);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .software-card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .software-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--sage-border);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--spruce-dark);
+      color: #C5D3CD;
+      padding: 48px 0 32px;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      color: var(--alabaster);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 600px) {
+      .nav-hide-mobile {
+        display: none;
+      }
+      .brand img {
+        height: 76px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="Wahull LLC Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+        <span class="brand-fallback" style="display:none;">W</span>
+        <div class="brand-text">
+          <span class="brand-title">WAHULL LLC</span>
+          <span class="brand-sub">Entertainment &bull; Brands &bull; Management</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li class="nav-hide-mobile"><a href="index.html#about">About</a></li>
+          <li class="nav-hide-mobile"><a href="index.html#divisions">Divisions</a></li>
+          <li><a href="index.html" class="btn btn-outline" style="padding: 9px 18px; font-size: 0.88rem;">&larr; Back to Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Intro -->
+  <section class="band-alabaster">
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Management Software Division</span>
+        <h1>Software Platforms &amp; Direct Downloads</h1>
+        <p>
+          Explore official management software developed and maintained under Wahull LLC. Visit each product page for documentation and features, or access direct desktop and platform downloads below.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Software Directory -->
+  <section class="band-sage">
+    <div class="container">
+      <div class="software-grid">
+
+        <!-- Software 1: HoldingAtlas -->
+        <div class="software-card">
+          <div>
+            <span class="card-tag">Holding Company Management</span>
+            <h2>HoldingAtlas</h2>
+            <p>
+              Centralized multi-entity management software for tracking LLCs, compliance deadlines, governance records, and inter-company structure in one calm interface.
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="https://workers.dev" target="_blank" rel="noopener" class="btn btn-primary">Software Page &rarr;</a>
+            <a href="https://workers.dev" target="_blank" rel="noopener" class="btn btn-outline">Download</a>
+          </div>
+        </div>
+
+        <!-- Software 2: ModuBit -->
+        <div class="software-card">
+          <div>
+            <span class="card-tag">Modular Manufacturing &amp; Operations</span>
+            <h2>ModuBit</h2>
+            <p>
+              Modular Manufacturing Execution System (MES) and shop management software designed to streamline daily operations, inventory tracking, and production workflows.
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="mailto:wahull.ent@https://gmail.com" class="btn btn-primary">Software Page &rarr;</a>
+            <a href="mailto:wahull.ent@https://gmail.com" class="btn btn-outline">Download</a>
+          </div>
+        </div>
+
+        <!-- Software 3: Additional Platforms -->
+        <div class="software-card">
+          <div>
+            <span class="card-tag">Enterprise &amp; Legal Tools</span>
+            <h2>Additional Platforms &amp; Inquiries</h2>
+            <p>
+              Looking for custom software licensing, enterprise deployment, or upcoming releases from Wahull LLC? Contact our software division directly.
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="mailto:wahull.ent@https://gmail.com" class="btn btn-primary">Contact Software Team &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-brand">WAHULL LLC</span>
+      <span>&copy; 2026 Wahull LLC. All Rights Reserved.</span>
+      <a href="mailto:wahull.ent@gmail.com">wahull.ent@gmail.com</a>
+    </div>
+  </footer>
+
+</body>
+</html>
