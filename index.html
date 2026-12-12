@@ -3,22 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wahull LLC | Entertainment • Brands • Management</title>
-  <meta name="description" content="Wahull LLC is a diversified holding and management company specializing in entertainment operations, brand development, management software, and centralized accounting services." />
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
+  <title>Wahull LLC | Holding &amp; Management Company</title>
+  <meta name="description" content="Wahull LLC runs the operations behind your entertainment, brands, and growth—plus lightweight management software like HoldingAtlas." />
   <style>
     :root {
-      --spruce-dark: #1E352F;
       --spruce: #26423B;
-      --spruce-light: #35584F;
+      --spruce-dark: #1E352F;
+      --spruce-accent: #2F5249;
       --alabaster: #F8F7F3;
       --sage: #E7EDE9;
-      --sage-border: #D1DDD6;
-      --text-main: #1F2926;
-      --text-muted: #52635E;
       --white: #FFFFFF;
+      --text-main: #1C2623;
+      --text-muted: #52615C;
+      --border-light: #D8E0DC;
     }
 
     * {
@@ -32,126 +29,69 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--alabaster);
-      line-height: 1.65;
+      color: var(--text-main);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, h3, h4 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: var(--spruce-dark);
-      line-height: 1.25;
     }
 
     a {
       text-decoration: none;
       color: inherit;
+      transition: all 0.2s ease;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
     }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Navigation with 2.5x Logo */
-    header {
-      background-color: var(--alabaster);
-      border-bottom: 1px solid var(--sage-border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 128px;
-      padding: 12px 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      color: var(--spruce-dark);
-    }
-
-    .brand img {
-      height: 110px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .brand-fallback {
-      width: 56px;
-      height: 56px;
-      border-radius: 10px;
-      background-color: var(--spruce);
-      color: var(--alabaster);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: 0.03em;
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-    nav ul {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      list-style: none;
-    }
-
-    nav a {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: color 0.2s ease;
-    }
-
-    nav a:hover {
-      color: var(--spruce-dark);
-    }
-
+    /* Buttons */
     .btn {
       display: inline-block;
-      padding: 12px 22px;
-      border-radius: 6px;
-      font-weight: 600;
+      padding: 13px 26px;
       font-size: 0.92rem;
-      transition: all 0.2s ease;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border-radius: 3px;
       cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-light {
+      background-color: var(--white);
+      color: var(--spruce-dark);
+      border: 1px solid var(--white);
+    }
+
+    .btn-light:hover {
+      background-color: var(--sage);
+      border-color: var(--sage);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: var(--white);
     }
 
     .btn-primary {
       background-color: var(--spruce);
-      color: var(--alabaster);
+      color: var(--white);
+      border: 1px solid var(--spruce);
     }
 
     .btn-primary:hover {
@@ -159,85 +99,111 @@
     }
 
     .btn-outline {
-      border: 1.5px solid var(--spruce);
+      background-color: transparent;
       color: var(--spruce);
-      background: transparent;
+      border: 1px solid var(--spruce);
     }
 
     .btn-outline:hover {
       background-color: var(--spruce);
-      color: var(--alabaster);
+      color: var(--white);
     }
 
-    .btn-light {
-      background-color: var(--alabaster);
-      color: var(--spruce-dark);
+    /* Navigation */
+    header {
+      background-color: var(--spruce-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
-    .btn-light:hover {
-      background-color: var(--sage);
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 20px;
     }
 
-    /* Alternating Color Bands */
-    .band-alabaster {
-      background-color: var(--alabaster);
-      padding: 88px 0;
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--white);
     }
 
-    .band-sage {
-      background-color: var(--sage);
-      padding: 88px 0;
-      border-top: 1px solid var(--sage-border);
-      border-bottom: 1px solid var(--sage-border);
+    .brand-logo {
+      height: 62px;
+      width: auto;
+      object-fit: contain;
     }
 
-    .band-spruce {
-      background-color: var(--spruce);
-      color: var(--alabaster);
-      padding: 80px 0;
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
-    .band-spruce h2,
-    .band-spruce h3 {
-      color: var(--alabaster);
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
     }
 
-    .band-spruce p {
-      color: #D7E2DD;
+    .nav-links a:hover {
+      color: var(--white);
     }
 
-    /* Hero Section with 2.5x Crest */
+    /* Hero Section (Reference Top Dark Spruce Band) */
     .hero {
-      padding: 96px 0 88px;
+      background: linear-gradient(135deg, var(--spruce-dark) 0%, var(--spruce) 100%);
+      color: var(--white);
+      padding: 72px 0 84px;
+      position: relative;
+      overflow: hidden;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 48px;
       align-items: center;
     }
 
     .eyebrow {
-      display: inline-block;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--spruce-light);
       margin-bottom: 14px;
+      display: block;
+    }
+
+    .hero .eyebrow {
+      color: #B8D4C9;
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4vw, 3rem);
-      letter-spacing: -0.02em;
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      font-weight: 300;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
       margin-bottom: 20px;
     }
 
-    .hero p {
-      font-size: 1.08rem;
-      color: var(--text-muted);
-      margin-bottom: 32px;
+    .hero h1 strong {
+      font-weight: 600;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 560px;
+      margin-bottom: 30px;
     }
 
     .hero-actions {
@@ -246,43 +212,63 @@
       gap: 14px;
     }
 
-    .crest-card {
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 4px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-caption-card {
       background-color: var(--white);
-      border: 1px solid var(--sage-border);
-      border-radius: 10px;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(30, 53, 47, 0.05);
+      color: var(--text-main);
+      padding: 18px 22px;
+      border-left: 4px solid var(--spruce);
+      margin-top: -28px;
+      margin-left: 24px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
     }
 
-    .crest-card img {
-      max-height: 275px;
-      width: auto;
-      margin: 0 auto 22px;
+    .hero-caption-card strong {
       display: block;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: var(--spruce);
+      margin-bottom: 4px;
     }
 
-    .crest-card h3 {
-      font-size: 1.2rem;
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
-    }
-
-    .crest-card p {
-      font-size: 0.9rem;
+    .hero-caption-card p {
+      font-size: 0.88rem;
       color: var(--text-muted);
-      margin-bottom: 0;
+      line-height: 1.45;
     }
-    /* Section Headers */
+    /* Section Defaults */
+    section {
+      padding: 80px 0;
+    }
+
     .section-header {
-      max-width: 680px;
-      margin-bottom: 48px;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 52px;
+    }
+
+    .section-header .eyebrow {
+      color: var(--spruce);
     }
 
     .section-header h2 {
-      font-size: 1.95rem;
-      letter-spacing: -0.015em;
-      margin-bottom: 12px;
+      font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+      font-weight: 400;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 14px;
     }
 
     .section-header p {
@@ -290,62 +276,186 @@
       font-size: 1.02rem;
     }
 
-    /* Grids & Cards */
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 28px;
-    }
-
-    .card {
+    /* Band 2: White/Alabaster 3-Highlight Strip (Matches Reference Band 2) */
+    .band-alabaster {
       background-color: var(--alabaster);
-      border: 1px solid var(--sage-border);
-      border-radius: 10px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .band-alabaster .card {
+    .band-white {
       background-color: var(--white);
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(30, 53, 47, 0.06);
+    .band-sage {
+      background-color: var(--sage);
     }
 
-    .card-tag {
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--spruce-light);
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      text-align: center;
+      padding-top: 12px;
+    }
+
+    .highlight-item {
+      padding: 16px;
+    }
+
+    .highlight-metric {
+      font-size: 2.3rem;
+      font-weight: 300;
+      color: var(--spruce);
+      letter-spacing: -0.02em;
       margin-bottom: 8px;
       display: block;
     }
 
-    .card h3 {
-      font-size: 1.18rem;
-      margin-bottom: 12px;
+    .highlight-item h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-main);
     }
 
-    .card p {
+    .highlight-item p {
+      font-size: 0.92rem;
       color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-bottom: 20px;
+      max-width: 280px;
+      margin: 0 auto;
     }
 
-    .card-link {
+    /* Band 3: Dark Spruce Full-Width Spotlight Banner (Matches Reference Band 3) */
+    .dark-banner {
+      background: linear-gradient(120deg, var(--spruce-dark) 0%, #152622 65%, var(--spruce) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 76px 0;
+    }
+
+    .dark-banner .eyebrow {
+      color: #B8D4C9;
+    }
+
+    .dark-banner h2 {
+      font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+
+    .dark-banner p {
+      max-width: 660px;
+      margin: 0 auto 28px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.03rem;
+    }
+
+    /* Band 4: Split Feature Band (Matches Reference Band 4) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .split-content .eyebrow {
+      color: var(--spruce);
+    }
+
+    .split-content h2 {
+      font-size: clamp(1.75rem, 2.7vw, 2.25rem);
+      font-weight: 400;
+      line-height: 1.24;
+      margin-bottom: 18px;
+    }
+
+    .split-content p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 1rem;
+    }
+
+    .split-image img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 4px;
+      box-shadow: 0 14px 34px rgba(30, 53, 47, 0.12);
+    }
+
+    /* Band 5: Deep Spruce 4-Card Grid (Matches Reference Band 5) */
+    .band-spruce {
+      background: linear-gradient(155deg, var(--spruce) 0%, var(--spruce-dark) 100%);
+      color: var(--white);
+    }
+
+    .band-spruce .section-header .eyebrow {
+      color: #B8D4C9;
+    }
+
+    .band-spruce .section-header h2 {
+      color: var(--white);
+    }
+
+    .band-spruce .section-header p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .photo-card {
+      background-color: var(--white);
+      color: var(--text-main);
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .photo-card-img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+    }
+
+    .photo-card-body {
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--spruce);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .photo-card h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .photo-card p {
       font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .card-cta {
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--spruce);
       display: inline-flex;
@@ -353,436 +463,575 @@
       gap: 6px;
     }
 
-    .card-link:hover {
-      text-decoration: underline;
+    .card-cta:hover {
+      color: var(--spruce-dark);
+      gap: 10px;
     }
 
-    /* Capabilities List */
+    /* Band 6: Why Partner / Capabilities & Pillars */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 48px;
+    }
+
+    .cap-box {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      padding: 28px 26px;
+      border-radius: 3px;
+    }
+
+    .cap-box h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 8px 0 12px;
+      color: var(--text-main);
+    }
+
+    .cap-box p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
     .cap-list {
       list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
+      margin-top: 8px;
     }
 
     .cap-list li {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--text-main);
-      padding-left: 18px;
-      position: relative;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--sage);
     }
 
-    .cap-list li::before {
-      content: "•";
-      color: var(--spruce);
-      font-weight: 700;
-      position: absolute;
-      left: 0;
+    .cap-list li:last-child {
+      border-bottom: none;
     }
 
-    .email-callout {
-      background-color: var(--sage);
-      border: 1px solid var(--sage-border);
-      border-radius: 6px;
-      padding: 14px 16px;
-    }
-
-    .email-callout span {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .email-callout a {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--spruce-dark);
-    }
-    /* 4-Pillar Governance Strip */
-    .pillars-grid {
+    .pillars-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 28px;
-      padding-top: 48px;
-      margin-top: 48px;
-      border-top: 1px solid var(--sage-border);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      background-color: var(--sage);
+      padding: 28px 24px;
+      border-radius: 3px;
     }
 
-    .pillar-item {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-
-    .pillar-num {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
+    .pillar-item strong {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
       color: var(--spruce);
-      padding-top: 2px;
-    }
-
-    .pillar-item h4 {
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
       margin-bottom: 6px;
     }
 
     .pillar-item p {
       font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    /* Band 7: Office & Operations Photo Grid (Matches Reference Band 6) */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .showcase-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .showcase-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .showcase-body {
+      padding: 22px;
+    }
+
+    .showcase-body h3 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .showcase-body p {
+      font-size: 0.9rem;
       color: var(--text-muted);
-      line-height: 1.55;
     }
 
-    /* Banner CTA */
-    .cta-box {
-      display: flex;
-      flex-wrap: wrap;
+    /* Band 8: Bottom Split CTA & Footer (Matches Reference Band 7) */
+    .cta-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
       align-items: center;
-      justify-content: space-between;
-      gap: 28px;
     }
 
-    .cta-text {
-      max-width: 620px;
+    .cta-split h2 {
+      font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+      font-weight: 400;
+      margin-bottom: 14px;
     }
 
-    .cta-text h2 {
-      font-size: 1.85rem;
+    .cta-split p {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+    }
+
+    .cta-panel {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 32px;
+      border-radius: 4px;
+    }
+
+    .cta-panel h3 {
+      font-size: 1.15rem;
+      font-weight: 500;
       margin-bottom: 10px;
     }
 
-    .cta-actions {
+    .cta-panel p {
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .cta-panel-buttons {
       display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    /* Structured Footer */
     footer {
-      background-color: var(--spruce-dark);
-      color: #C5D3CD;
-      padding: 64px 0 36px;
-      font-size: 0.9rem;
-    }
-
-    .corporate-notice {
-      padding-bottom: 36px;
-      margin-bottom: 40px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 0.86rem;
-      line-height: 1.65;
-      color: #AFC1B9;
-    }
-
-    .corporate-notice strong {
-      color: var(--alabaster);
+      background-color: #152622;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 56px 0 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1.2fr;
-      gap: 44px;
-      padding-bottom: 44px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 36px;
     }
 
     .footer-brand {
-      color: var(--alabaster);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--white);
       font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: 0.04em;
-      margin-bottom: 12px;
+      letter-spacing: 0.08em;
       display: block;
+      margin-bottom: 10px;
     }
 
-    .footer-desc {
-      max-width: 320px;
-      line-height: 1.6;
-      color: #AFC1B9;
-    }
-
-    footer h4 {
-      color: var(--alabaster);
-      font-size: 0.82rem;
+    .footer-grid h4 {
+      color: var(--white);
+      font-size: 0.88rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
-    footer ul {
+    .footer-grid ul {
       list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
 
-    footer a:hover {
-      color: var(--alabaster);
+    .footer-grid li {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid a:hover {
+      color: var(--white);
     }
 
     .footer-bottom {
-      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 20px;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 16px;
-      font-size: 0.84rem;
-      color: #93A89F;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
     }
 
-    @media (max-width: 860px) {
-      .hero-grid {
+    @media (max-width: 960px) {
+      .hero-grid,
+      .split-grid,
+      .cta-split {
+        grid-template-columns: 1fr;
+      }
+      .cards-4,
+      .pillars-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .highlights-grid,
+      .cap-grid,
+      .showcase-grid {
         grid-template-columns: 1fr;
       }
       .footer-grid {
         grid-template-columns: 1fr 1fr;
       }
-      nav ul {
-        gap: 18px;
-      }
     }
 
     @media (max-width: 600px) {
+      .cards-4,
+      .pillars-row,
       .footer-grid {
         grid-template-columns: 1fr;
-        gap: 28px;
       }
-      .nav-hide-mobile {
+      .nav-links {
         display: none;
-      }
-      .brand img {
-        height: 76px;
-      }
-      .crest-card img {
-        max-height: 200px;
-      }
-      .band-alabaster, .band-sage, .band-spruce {
-        padding: 64px 0;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Navigation -->
   <header>
-    <div class="container nav-inner">
-      <a href="#" class="brand">
-        <img src="logo.png" alt="Wahull LLC Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
-        <span class="brand-fallback" style="display:none;">W</span>
-        <div class="brand-text">
-          <span class="brand-title">WAHULL LLC</span>
-          <span class="brand-sub">Entertainment &bull; Brands &bull; Management</span>
-        </div>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="Wahull LLC Logo" class="brand-logo" />
+        <span class="brand-title">Wahull LLC</span>
       </a>
-      <nav>
-        <ul>
-          <li class="nav-hide-mobile"><a href="#about">About</a></li>
-          <li class="nav-hide-mobile"><a href="#divisions">Divisions</a></li>
-          <li class="nav-hide-mobile"><a href="#capabilities">Capabilities</a></li>
-          <li><a href="software.html" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.88rem;">Software</a></li>
-          <li class="nav-hide-mobile"><a href="#contact">Contact</a></li>
-        </ul>
+      <nav class="nav-links">
+        <a href="#divisions">Divisions</a>
+        <a href="#holdingatlas">HoldingAtlas</a>
+        <a href="#capabilities">Why Wahull</a>
+        <a href="software.html">Software</a>
+        <a href="#contact" class="btn btn-light" style="padding: 9px 18px; font-size: 0.85rem;">Partner With Us</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section (Alabaster Band) -->
-  <section class="band-alabaster hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <span class="eyebrow">Parent Company &amp; Portfolio Management</span>
-          <h1>Strategic oversight across entertainment, brands &amp; software.</h1>
-          <p>
-            Wahull LLC is a diversified holding and management company specializing in entertainment operations, brand development, management software, centralized accounting services, and executive leadership across owned and affiliated ventures.
-          </p>
-          <div class="hero-actions">
-            <a href="software.html" class="btn btn-primary">Management Software</a>
-            <a href="#divisions" class="btn btn-outline">Explore Divisions</a>
-          </div>
+  <!-- Band 1: Hero Section (Deep Spruce Editorial Layout) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Holding &amp; Management Company</span>
+        <h1>We run the operations behind your <strong>entertainment, brands, and growth.</strong></h1>
+        <p class="hero-sub">
+          Wahull LLC steps in as your dedicated operational partner—handling brand development, financial oversight, and day-to-day management so you can focus on creating and scaling.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-light">Partner With Us</a>
+          <a href="software.html" class="btn btn-outline-light">Download Our Software</a>
         </div>
+      </div>
 
-        <div class="crest-card">
-          <img src="logo.png" alt="Wahull LLC Crest" onerror="this.style.display='none';" />
-          <h3>WAHULL LLC</h3>
-          <p>Centralized governance, brand stewardship, and operational excellence across every business unit.</p>
+      <div class="hero-visual">
+        <img
+          src="https://unsplash.com"
+          alt="Wahull LLC management team collaborating happily in the office"
+          class="hero-photo"
+        />
+        <div class="hero-caption-card">
+          <strong>WAHULL LLC</strong>
+          <p>Centralized leadership, brand protection, and operational discipline across every venture.</p>
         </div>
       </div>
     </div>
   </section>
-  <!-- Core Operating Divisions (Sage Band) -->
-  <section id="divisions" class="band-sage">
+
+  <!-- Band 2: White/Alabaster 3-Highlight Strip (Matches Reference Band 2) -->
+  <section class="band-white">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Operating Structure</span>
-        <h2>Core operating divisions</h2>
-        <p>Four core areas covering creative production, software platforms, brand rights, and financial oversight.</p>
+        <span class="eyebrow">Operational Excellence</span>
+        <h2>Your dedicated back-office partner for sustainable growth</h2>
+        <p>Whether we are managing talent releases, protecting brand IP, or building lightweight desktop tools, we replace scattered busywork with calm, structured execution.</p>
       </div>
 
-      <div class="grid-4">
-        <div class="card">
-          <div>
+      <div class="highlights-grid">
+        <div class="highlight-item">
+          <span class="highlight-metric">4 Divisions</span>
+          <h3>Integrated Oversight</h3>
+          <p>Entertainment, brand development, accounting, and software united under one roof.</p>
+        </div>
+
+        <div class="highlight-item">
+          <span class="highlight-metric">2–15+ LLCs</span>
+          <h3>Multi-Entity Clarity</h3>
+          <p>Engineered for founders and micro-holding companies scaling multiple ventures at once.</p>
+        </div>
+
+        <div class="highlight-item">
+          <span class="highlight-metric">&lt; 2 Mins</span>
+          <h3>Zero-Bloat Software</h3>
+          <p>Downloadable desktop tools like HoldingAtlas that organize operations without monthly clutter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 3: Dark Banner — Software Spotlight (Matches Reference Band 3) -->
+  <section class="dark-banner">
+    <div class="container">
+      <span class="eyebrow">Software Spotlight</span>
+      <h2>Run your operations faster with Wahull Software</h2>
+      <p>
+        Skip bloated subscriptions and messy spreadsheets. Download lightweight desktop tools built for holding companies and active workflows.
+      </p>
+      <a href="software.html" class="btn btn-light">View &amp; Download Software &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Band 4: Split Feature Band — HoldingAtlas Pitch + Computer Team Photo -->
+  <section id="holdingatlas" class="band-alabaster">
+    <div class="container split-grid">
+      <div class="split-content">
+        <span class="eyebrow">Featured Management Software</span>
+        <h2>Stop juggling scattered spreadsheets for your LLCs with HoldingAtlas.</h2>
+        <p>
+          Running multiple entities shouldn't mean hunting through folders for operating agreements, compliance dates, or inter-company transfers. <strong>HoldingAtlas</strong> gives micro-holding companies and multi-entity owners one calm, private desktop dashboard.
+        </p>
+        <p>
+          Keep full local control of your corporate records, track deadlines effortlessly, and run every LLC with institutional discipline—completely free to download.
+        </p>
+        <div class="hero-actions" style="margin-top: 24px;">
+          <a href="software.html" class="btn btn-primary">Download HoldingAtlas (Free)</a>
+          <a href="#contact" class="btn btn-outline">Inquire About Management</a>
+        </div>
+      </div>
+
+      <div class="split-image">
+        <img
+          src="https://unsplash.com"
+          alt="Two professionals smiling while reviewing company operations on a laptop"
+        />
+      </div>
+    </div>
+  </section>
+
+   <!-- Band 5: Deep Spruce 4-Card Grid — Core Operating Divisions -->
+  <section id="divisions" class="band-spruce">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Core Operating Divisions</span>
+        <h2>Built to manage every side of your business</h2>
+        <p>Four dedicated divisions working together to protect your assets and streamline daily execution.</p>
+      </div>
+
+      <div class="cards-4">
+        <div class="photo-card">
+          <img
+            src="entertainment.png"
+            alt="Entertainment management and live production logistics"
+            class="photo-card-img"
+          />
+          <div class="photo-card-body">
             <span class="card-tag">Division 01</span>
             <h3>Entertainment Management</h3>
-            <p>Coordinating music releases, artist representation, live events, and media production.</p>
+            <p>We handle release coordination, talent management, and live production logistics so artists and creators stay focused on their craft.</p>
+            <a href="#contact" class="card-cta">Explore Entertainment &rarr;</a>
           </div>
-          <a href="mailto:wahull.ent@https://gmail.com" class="card-link">View Division &rarr;</a>
         </div>
 
-        <div class="card">
-          <div>
+        <div class="photo-card">
+          <img
+            src="brand.png"
+            alt="Brand development and intellectual property protection"
+            class="photo-card-img"
+          />
+          <div class="photo-card-body">
             <span class="card-tag">Division 02</span>
-            <h3>Management Software</h3>
-            <p>Building modular business tools and management platforms for clarity and operational scale.</p>
-          </div>
-          <a href="software.html" class="card-link">Explore Software &rarr;</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">Division 03</span>
             <h3>Brand Development</h3>
-            <p>Launching and managing original brand identities, licensing, and intellectual property.</p>
+            <p>We launch, position, and protect your intellectual property—turning raw ideas into structured, scalable brands.</p>
+            <a href="#contact" class="card-cta">Build Your Brand &rarr;</a>
           </div>
-          <a href="mailto:wahull.ent@https://gmail.com" class="card-link">Brand Strategy &rarr;</a>
         </div>
 
-        <div class="card">
-          <div>
-            <span class="card-tag">Division 04</span>
+        <div class="photo-card">
+          <img
+            src="accounting.png"
+            alt="Financial accounting and centralized bookkeeping"
+            class="photo-card-img"
+          />
+          <div class="photo-card-body">
+            <span class="card-tag">Division 03</span>
             <h3>Accounting &amp; Management</h3>
-            <p>Handling bookkeeping, budgeting, compliance, and executive oversight across all ventures.</p>
+            <p>We keep your books clean, deadlines met, and finances transparent with disciplined, centralized oversight.</p>
+            <a href="#contact" class="card-cta">Streamline Operations &rarr;</a>
           </div>
-          <a href="#capabilities" class="card-link">Corporate Structure &rarr;</a>
+        </div>
+
+        <div class="photo-card">
+          <img
+            src="software-card.png"
+            alt="Management software and desktop tools"
+            class="photo-card-img"
+          />
+          <div class="photo-card-body">
+            <span class="card-tag">Division 04</span>
+            <h3>Management Software</h3>
+            <p>We build fast, clutter-free desktop tools designed to simplify multi-entity tracking and shop floor operations.</p>
+            <a href="software.html" class="card-cta">Get the Software &rarr;</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Software Callout Banner (Spruce Band) -->
-  <section id="software" class="band-spruce">
-    <div class="container cta-box">
-      <div class="cta-text">
-        <h2>Management Software &amp; Platforms</h2>
-        <p>Explore our holding company and business management software, documentation, and direct downloads.</p>
-      </div>
-      <div class="cta-actions">
-        <a href="software.html" class="btn btn-light">View Software &amp; Downloads &rarr;</a>
+
+        <div class="photo-card">
+          <img
+            src="https://unsplash.com"
+            alt="Two professionals working together on desktop software"
+            class="photo-card-img"
+          />
+          <div class="photo-card-body">
+            <span class="card-tag">Division 04</span>
+            <h3>Management Software</h3>
+            <p>We build fast, clutter-free desktop tools designed to simplify multi-entity tracking and shop floor operations.</p>
+            <a href="software.html" class="card-cta">Get the Software &rarr;</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-  <!-- Corporate Profile, Mission & Core Capabilities (Alabaster Band) -->
-  <section id="about" class="band-alabaster">
+
+  <!-- Band 6: Why Partner With Wahull LLC (Management & Capabilities) -->
+  <section id="capabilities" class="band-alabaster">
     <div class="container">
-      <div class="section-header" id="capabilities">
-        <span class="eyebrow">Governance &amp; Stewardship</span>
-        <h2>Corporate profile &amp; capabilities</h2>
+      <div class="section-header">
+        <span class="eyebrow">Management &amp; Capabilities</span>
+        <h2>One partner. Total operational clarity.</h2>
+        <p>Stop losing momentum to administrative bottlenecks. Partner with a holding and management team built to execute.</p>
       </div>
 
-      <div class="grid-3">
-        <!-- Corporate Profile -->
-        <div class="card">
-          <div>
-            <span class="card-tag">Overview</span>
-            <h3>Corporate Profile</h3>
-            <p>
-              Wahull LLC is a holding and management company overseeing entertainment operations, brand development, management software, and centralized accounting services.
-            </p>
-            <p style="margin-bottom: 0;">
-              Centralizing administration and finance keeps performance consistent and supports long-term growth across every division.
-            </p>
-          </div>
+      <div class="cap-grid">
+        <div class="cap-box">
+          <span class="card-tag">01 &mdash; Our Role</span>
+          <h3>Your Back-Office Powerhouse</h3>
+          <p>Managing multiple projects, brands, or entities slows down growth. Wahull LLC takes over the administrative, financial, and operational heavy lifting under one roof.</p>
         </div>
 
-        <!-- Mission & Approach -->
-        <div class="card">
-          <div>
-            <span class="card-tag">Philosophy</span>
-            <h3>Our Mission &amp; Approach</h3>
-            <p>
-              We combine creative direction with steady operational discipline across entertainment, brand building, software development, and financial management.
-            </p>
-            <p style="margin-bottom: 0;">
-              Our focus is building distinct, enduring brands backed by reliable systems.
-            </p>
-          </div>
+        <div class="cap-box">
+          <span class="card-tag">02 &mdash; Our Approach</span>
+          <h3>Disciplined Execution, Zero Clutter</h3>
+          <p>We combine hands-on management with custom-built software to eliminate bottlenecks, protect your IP, and keep every venture moving forward on schedule.</p>
         </div>
 
-        <!-- Core Capabilities -->
-        <div class="card">
-          <div>
-            <span class="card-tag">Operations</span>
-            <h3>Core Capabilities</h3>
-            <ul class="cap-list">
-              <li>Entertainment &amp; Event Management</li>
-              <li>Brand Identity &amp; IP Licensing</li>
-              <li>Centralized Accounting &amp; Bookkeeping</li>
-              <li>Executive &amp; Operational Oversight</li>
-              <li>Management Software Development</li>
-            </ul>
-          </div>
-          <div class="email-callout">
-            <span>Official Corporate Email</span>
-            <a href="mailto:wahull.ent@gmail.com">wahull.ent@gmail.com</a>
-          </div>
+        <div class="cap-box">
+          <span class="card-tag">03 &mdash; Core Capabilities</span>
+          <h3>Full-Spectrum Oversight</h3>
+          <ul class="cap-list">
+            <li>Release &amp; Production Management</li>
+            <li>Brand Strategy &amp; IP Protection</li>
+            <li>Centralized Bookkeeping &amp; Compliance</li>
+            <li>Custom Operational Software</li>
+          </ul>
+          <p style="margin-top: 12px; font-size: 0.85rem;">
+            <strong>Direct Corporate Desk:</strong> <a href="mailto:wahull.ent@gmail.com" style="color: var(--spruce); text-decoration: underline;">wahull.ent@gmail.com</a>
+          </p>
         </div>
       </div>
-      <!-- 4-Pillar Governance Strip -->
-      <div class="pillars-grid">
+
+      <!-- Four Value Pillars (Bottom Row) -->
+      <div class="pillars-row">
         <div class="pillar-item">
-          <span class="pillar-num">01.</span>
-          <div>
-            <h4>Unified Governance</h4>
-            <p>Aligned leadership and oversight across every portfolio venture.</p>
-          </div>
+          <strong>01. UNIFIED LEADERSHIP</strong>
+          <p>One point of contact across all your operational needs.</p>
         </div>
 
         <div class="pillar-item">
-          <span class="pillar-num">02.</span>
-          <div>
-            <h4>Fiscal Discipline</h4>
-            <p>Clear accounting, budgeting, and reporting for lasting stability.</p>
-          </div>
+          <strong>02. FISCAL DISCIPLINE</strong>
+          <p>Clear reporting and tight cost control across every project.</p>
         </div>
 
         <div class="pillar-item">
-          <span class="pillar-num">03.</span>
-          <div>
-            <h4>Brand Stewardship</h4>
-            <p>Active trademark protection and cohesive brand growth.</p>
-          </div>
+          <strong>03. IP PROTECTION</strong>
+          <p>Proactive safeguarding of your trademarks, copyrights, and assets.</p>
         </div>
 
         <div class="pillar-item">
-          <span class="pillar-num">04.</span>
-          <div>
-            <h4>Management Software</h4>
-            <p>Practical, modular tools built to simplify daily workflows.</p>
+          <strong>04. PURPOSE-BUILT TOOLS</strong>
+          <p>Proprietary software engineered to cut administrative hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Band 7: Office & Team Operations Showcase -->
+  <section class="band-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Built By Operators</span>
+        <h2>Calm, structured workflows for modern teams</h2>
+        <p>From creative talent management to multi-LLC compliance tracking, our systems keep your people focused on what matters.</p>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="showcase-card">
+          <img
+            src="https://unsplash.com"
+            alt="Happy office team reviewing growth plans together"
+          />
+          <div class="showcase-body">
+            <h3>Dedicated Management Representation</h3>
+            <p>We step into your corner to negotiate, organize releases, and keep your business calendar moving forward without friction.</p>
+          </div>
+        </div>
+
+        <div class="showcase-card">
+          <img
+            src="https://unsplash.com"
+            alt="Two colleagues smiling at a laptop screen"
+          />
+          <div class="showcase-body">
+            <h3>HoldingAtlas Multi-LLC Control</h3>
+            <p>Organize 2 to 15+ LLCs from one private desktop dashboard—replacing fragile spreadsheets with structured clarity.</p>
+          </div>
+        </div>
+
+        <div class="showcase-card">
+          <img
+            src="https://unsplash.com"
+            alt="Happy professionals working together in a bright office"
+          />
+          <div class="showcase-body">
+            <h3>Long-Term Asset &amp; Brand Growth</h3>
+            <p>Disciplined accounting, trademark stewardship, and custom tools built to compound your brand equity year after year.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Direct Inquiry Band (Sage Band) -->
-  <section id="contact" class="band-sage">
-    <div class="container cta-box">
-      <div class="cta-text">
-        <h2>Have a question or inquiry?</h2>
-        <p style="color: var(--text-muted);">Contact our corporate office for partnerships, entertainment management, software inquiries, or licensing.</p>
+  <!-- Band 8: Bottom Call-to-Action (Deep Spruce Split Layout) -->
+  <section id="contact" class="band-spruce">
+    <div class="container cta-split">
+      <div>
+        <span class="eyebrow">Direct Corporate Inquiry</span>
+        <h2>Ready to streamline your operations?</h2>
+        <p>
+          Reach out to discuss management partnerships, brand representation, or custom enterprise software—or download HoldingAtlas today to organize your entities in minutes.
+        </p>
+        <div class="hero-actions">
+          <a href="mailto:wahull.ent@gmail.com" class="btn btn-light">Email Corporate Office</a>
+          <a href="software.html" class="btn btn-outline-light">Explore Software Downloads</a>
+        </div>
       </div>
-      <div class="cta-actions">
-        <a href="mailto:wahull.ent@gmail.com" class="btn btn-primary">Email Corporate Office</a>
-        <a href="software.html" class="btn btn-outline">Management Software</a>
+
+      <div class="cta-panel">
+        <h3>Wahull LLC Corporate Desk</h3>
+        <p>Direct inquiries for entertainment management, brand partnerships, HoldingAtlas, and ModuBit software licensing.</p>
+        <div class="cta-panel-buttons">
+          <a href="mailto:wahull.ent@gmail.com" class="btn btn-light">wahull.ent@gmail.com</a>
+          <a href="software.html" class="btn btn-outline-light">Download HoldingAtlas &amp; ModuBit &rarr;</a>
+        </div>
       </div>
     </div>
   </section>
@@ -790,17 +1039,11 @@
   <!-- Structured Footer -->
   <footer>
     <div class="container">
-      <div class="corporate-notice">
-        <p>
-          <strong>Corporate Notice:</strong> Wahull LLC is the parent holding and management company for its owned brands, entertainment operations, and software divisions. All trademarks and media remain property of Wahull LLC.
-        </p>
-      </div>
-
       <div class="footer-grid">
         <div>
           <span class="footer-brand">WAHULL LLC</span>
-          <p class="footer-desc">
-            Entertainment &bull; Brands &bull; Management. Structured oversight across owned and affiliated ventures.
+          <p style="font-size: 0.9rem; line-height: 1.6;">
+            Holding &amp; Management Company. Entertainment management, brand development, financial oversight, and lightweight operational software.
           </p>
         </div>
 
@@ -808,18 +1051,18 @@
           <h4>Divisions</h4>
           <ul>
             <li><a href="#divisions">Entertainment Management</a></li>
-            <li><a href="software.html">Management Software</a></li>
             <li><a href="#divisions">Brand Development</a></li>
             <li><a href="#divisions">Accounting &amp; Management</a></li>
+            <li><a href="software.html">Management Software</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>Company</h4>
+          <h4>Software</h4>
           <ul>
-            <li><a href="#about">Corporate Profile</a></li>
-            <li><a href="#capabilities">Core Capabilities</a></li>
-            <li><a href="#contact">Inquiries</a></li>
+            <li><a href="software.html#holdingatlas">HoldingAtlas (Free)</a></li>
+            <li><a href="software.html#modubit">ModuBit (Free)</a></li>
+            <li><a href="software.html#custom">Custom Enterprise Tools</a></li>
           </ul>
         </div>
 
@@ -827,14 +1070,15 @@
           <h4>Contact</h4>
           <ul>
             <li><a href="mailto:wahull.ent@gmail.com">wahull.ent@gmail.com</a></li>
-            <li><a href="software.html">Management Software</a></li>
+            <li><a href="#capabilities">Why Partner With Us</a></li>
+            <li><a href="#contact">Corporate Inquiries</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; 2026 Wahull LLC. All Rights Reserved.</span>
-        <a href="mailto:wahull.ent@gmail.com">wahull.ent@gmail.com</a>
+        <span>All trademarks and media remain property of Wahull LLC.</span>
       </div>
     </div>
   </footer>
