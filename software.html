@@ -25,7 +25,7 @@
     .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; width: 100%; }
     .brand { display: flex; align-items: center; gap: 16px; font-weight: 900; letter-spacing: 0.05em; font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.05; margin-right: auto; }
     .brand img { height: clamp(76px, 9vw, 108px); width: clamp(76px, 9vw, 108px); object-fit: contain; border-radius: 10px; }
-    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--sage); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--sage); align-items: center; flex-wrap: wrap; }
     .nav-links a:hover { color: var(--white); }
     .hero { background: var(--spruce); color: var(--white); padding: 60px 0 52px; }
     .kicker { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sage); margin-bottom: 8px; }
@@ -80,7 +80,7 @@
           </p>
         </div>
         <div class="actions">
-          <a href="holdingatlas.html" class="btn">Open Page →</a>
+          <a href="#" onclick="window.open('https://holdingatlassoftware' + '.download', '_blank'); return false;" class="btn">Open Page →</a>
           <a href="#" onclick="window.open('https://github.com' + '/DuckieQuack/HoldingAtlas-Releases/releases/latest', '_blank'); return false;" class="btn alt">Download</a>
         </div>
       </div>
