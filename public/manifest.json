@@ -1,0 +1,15 @@
+{
+  "name": "Modu-Shop MES",
+  "short_name": "Modu-Shop",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "https://wahull.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
