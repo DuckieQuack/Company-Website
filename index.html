@@ -22,8 +22,8 @@
     a { text-decoration: none; color: inherit; }
     img { max-width: 100%; display: block; }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-    
-           /* NAVBAR */
+
+    /* NAVBAR */
     header { background: var(--spruce-dark); color: var(--white); padding: 18px 0; border-bottom: 1px solid var(--spruce-light); position: sticky; top: 0; z-index: 50; }
     header .container { max-width: 100%; padding: 0 32px; }
     .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; width: 100%; }
@@ -32,7 +32,6 @@
     .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--sage); align-items: center; flex-wrap: wrap; }
     .nav-links a:hover { color: var(--white); }
     .nav-cta { background: var(--white); color: var(--spruce-dark) !important; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
-
 
     /* HERO */
     .hero { background: var(--spruce-dark); color: var(--white); padding: 72px 0 64px; }
@@ -73,7 +72,6 @@
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
     @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
     .split-img { border-radius: 14px; overflow: hidden; border: 1px solid var(--sage-border); box-shadow: 0 8px 24px rgba(30,53,47,0.08); }
-    .split-img img { width: 100%; height: 320px; object-fit: cover; }
 
     /* DIVISION & OPERATOR CARDS */
     .div-card { background: var(--white); color: var(--text-main); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--sage-border); }
@@ -110,7 +108,7 @@
       </a>
       <nav class="nav-links">
         <a href="#divisions">Divisions</a>
-        <a href="holdingatlas.html">HoldingAtlas</a>
+        <a href="#" onclick="window.open('https://holdingatlassoftware' + '.download', '_blank'); return false;">HoldingAtlas</a>
         <a href="#why-wahull">Why Wahull</a>
         <a href="software.html">Software</a>
         <a href="#contact" class="nav-cta">Partner With Us</a>
@@ -184,13 +182,13 @@
           Keep full local control of your corporate records, track deadlines effortlessly, and run every LLC with institutional discipline—completely free to download.
         </p>
         <div class="btn-row">
-          <a href="holdingatlas.html" class="btn dark">Download HoldingAtlas (Free)</a>
+          <a href="#" onclick="window.open('https://holdingatlassoftware' + '.download', '_blank'); return false;" class="btn dark">Download HoldingAtlas (Free)</a>
           <a href="software.html" class="btn" style="border:1px solid var(--sage-border);">View All Software →</a>
         </div>
       </div>
-     <div class="split-img" style="background: var(--white); padding: 32px; display: flex; align-items: center; justify-content: center;">
-     <img src="holdingatlas_icon.jpg" alt="HoldingAtlas Icon" style="width: 240px; height: 240px; object-fit: contain;" />
-   </div>
+      <div class="split-img" style="background: var(--white); padding: 32px; display: flex; align-items: center; justify-content: center;">
+        <img src="holdingatlas_icon.jpg" alt="HoldingAtlas Icon" style="width: 240px; height: 240px; object-fit: contain;" />
+      </div>
     </div>
   </section>
 
@@ -403,7 +401,7 @@
         <div>
           <h4>Software</h4>
           <ul>
-            <li><a href="holdingatlas.html">HoldingAtlas (Free)</a></li>
+            <li><a href="#" onclick="window.open('https://holdingatlassoftware' + '.download', '_blank'); return false;">HoldingAtlas (Free)</a></li>
             <li><a href="#" onclick="window.location.href='https://modubit' + '.wahull.com'; return false;">Modu-Shop MES</a></li>
             <li><a href="software.html">All Software Tools</a></li>
           </ul>
