@@ -23,10 +23,11 @@
     img { max-width: 100%; display: block; }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
     
-        /* NAVBAR */
+           /* NAVBAR */
     header { background: var(--spruce-dark); color: var(--white); padding: 18px 0; border-bottom: 1px solid var(--spruce-light); position: sticky; top: 0; z-index: 50; }
-    .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
-    .brand { display: flex; align-items: center; gap: 16px; font-weight: 900; letter-spacing: 0.05em; font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.05; }
+    header .container { max-width: 100%; padding: 0 32px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; width: 100%; }
+    .brand { display: flex; align-items: center; gap: 16px; font-weight: 900; letter-spacing: 0.05em; font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.05; margin-right: auto; }
     .brand img { height: clamp(76px, 9vw, 108px); width: clamp(76px, 9vw, 108px); object-fit: contain; border-radius: 10px; }
     .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--sage); align-items: center; flex-wrap: wrap; }
     .nav-links a:hover { color: var(--white); }
