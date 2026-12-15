@@ -3,62 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Management Software | Wahull LLC</title>
+  <title>Software Division | Wahull LLC</title>
   <style>
-    :root { --bg: #0b0f17; --surface: #131a26; --border: #243044; --text: #f3f6fa; --muted: #9aa7bd; --accent: #38bdf8; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
-    a { color: inherit; text-decoration: none; }
+    :root {
+      --spruce-dark: #1E352F;
+      --spruce: #26423B;
+      --spruce-light: #35584F;
+      --alabaster: #F8F7F3;
+      --sage: #E7EDE9;
+      --sage-border: #D1DDD6;
+      --text-main: #1F2926;
+      --text-muted: #52635E;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--alabaster); color: var(--text-main); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 0; }
+    header { background: var(--spruce-dark); color: var(--white); padding: 18px 0; border-bottom: 1px solid var(--spruce-light); }
     .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { height: 38px; width: auto; }
-    .brand-title { font-weight: 800; letter-spacing: 0.05em; font-size: 1.05rem; }
-    .brand-sub { font-size: 0.78rem; color: var(--muted); }
-    .nav-links { display: flex; gap: 20px; font-size: 0.92rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
-    .hero { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
-    .eyebrow { color: var(--accent); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
-    h1 { font-size: clamp(1.9rem, 3.5vw, 2.7rem); margin: 8px 0 14px; line-height: 1.2; }
-    .hero p { color: var(--muted); max-width: 680px; margin: 0; font-size: 1.02rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; padding: 48px 0; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
-    .card.featured { border-color: var(--accent); }
-    .tag { font-size: 0.76rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
-    .card h2 { margin: 8px 0 10px; font-size: 1.4rem; }
-    .card p { color: var(--muted); font-size: 0.94rem; margin: 0 0 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.04em; }
+    .brand img { height: 36px; width: auto; }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--sage); }
+    .nav-links a:hover { color: var(--white); }
+    .hero { background: var(--spruce); color: var(--white); padding: 60px 0 52px; }
+    .kicker { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sage); margin-bottom: 8px; }
+    .hero h1 { font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; margin-bottom: 14px; }
+    .hero p { color: var(--sage); max-width: 650px; font-size: 1.02rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; padding: 56px 0; }
+    .card { background: var(--white); border: 1px solid var(--sage-border); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.featured { background: var(--sage); border-color: var(--spruce-light); }
+    .tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--spruce); margin-bottom: 8px; }
+    .card h2 { font-size: 1.45rem; color: var(--spruce-dark); margin-bottom: 10px; }
+    .card p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 24px; }
     .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn { background: var(--accent); color: #09111e; font-weight: 700; padding: 10px 16px; border-radius: 8px; font-size: 0.9rem; display: inline-block; }
-    .btn.secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn:hover { opacity: 0.9; }
-    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .btn { background: var(--spruce-dark); color: var(--white); padding: 10px 16px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; display: inline-block; }
+    .btn.alt { background: var(--white); color: var(--spruce-dark); border: 1px solid var(--sage-border); }
+    .btn:hover { opacity: 0.92; }
+    footer { background: var(--spruce-dark); color: var(--sage); padding: 28px 0; text-align: center; font-size: 0.85rem; }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
       <a href="index.html" class="brand">
-        <img src="logo.png" alt="Wahull LLC Logo" onerror="this.style.display='none'" />
-        <div>
-          <div class="brand-title">WAHULL LLC</div>
-          <div class="brand-sub">Entertainment • Brands • Management</div>
-        </div>
+        <img src="logo.png" alt="Logo" onerror="this.style.display='none'" />
+        <span>WAHULL LLC</span>
       </a>
       <nav class="nav-links">
         <a href="index.html#about">About</a>
         <a href="index.html#divisions">Divisions</a>
-        <a href="index.html">← Back to Home</a>
+        <a href="index.html">← Home</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
     <div class="container">
-      <div class="eyebrow">Management Software Division</div>
-      <h1>Software Platforms &amp; Direct Downloads</h1>
+      <div class="kicker">Software Division</div>
+      <h1>Business Platforms &amp; Direct Launches</h1>
       <p>
-        Explore official management software developed and maintained under Wahull LLC. Visit each product page for documentation and features, or access direct platform launches below.
+        Explore operational software developed and maintained under Wahull LLC. Select any platform below to open its workspace or documentation.
       </p>
     </div>
   </section>
@@ -67,42 +72,42 @@
     <div class="grid">
       <div class="card">
         <div>
-          <div class="tag">Holding Company Management</div>
+          <div class="tag">Entity Governance</div>
           <h2>HoldingAtlas</h2>
           <p>
-            Centralized multi-entity management software for tracking LLCs, compliance deadlines, governance records, and inter-company structure in one calm interface.
+            Multi-entity workspace built for organizing LLC filings, compliance calendars, governance records, and company structure.
           </p>
         </div>
         <div class="actions">
-          <a href="holdingatlas.html" class="btn">Software Page →</a>
-          <a href="holdingatlas.html#download" class="btn secondary">Download</a>
+          <a href="holdingatlas.html" class="btn">Open Page →</a>
+          <a href="holdingatlas.html#download" class="btn alt">Download</a>
         </div>
       </div>
 
       <div class="card featured">
         <div>
-          <div class="tag">Modular Manufacturing &amp; Operations</div>
+          <div class="tag">Manufacturing &amp; Warehouse MES</div>
           <h2>ModuBit</h2>
           <p>
-            Modular Manufacturing Execution System (MES) and shop management software designed to streamline daily operations, inventory tracking, and production workflows across 20 trades.
+            Modular shop-floor execution system tailored for 20 trades—featuring work orders, barcode travelers, remnant inventory, and QuickBooks exports.
           </p>
         </div>
         <div class="actions">
-          <a href="https://wahull.com" class="btn">Software Page →</a>
-          <a href="https://wahull.com" class="btn secondary">Launch App →</a>
+          <a href="https://wahull.com" class="btn">Launch ModuBit →</a>
+          <a href="https://wahull.com" class="btn alt">Pricing &amp; Niches</a>
         </div>
       </div>
 
       <div class="card">
         <div>
-          <div class="tag">Enterprise &amp; Legal Tools</div>
-          <h2>Additional Platforms &amp; Inquiries</h2>
+          <div class="tag">Enterprise Licensing</div>
+          <h2>Custom Deployments</h2>
           <p>
-            Looking for custom software licensing, enterprise deployment, or upcoming releases from Wahull LLC? Contact our software division directly.
+            Need tailored workflows, multi-facility setups, or licensing inquiries for Wahull LLC software? Contact our division directly.
           </p>
         </div>
         <div class="actions">
-          <a href="mailto:wahull.ent@gmail.com" class="btn secondary">Contact Software Team →</a>
+          <a href="mailto:wahull.ent@gmail.com" class="btn alt">Contact Team →</a>
         </div>
       </div>
     </div>
@@ -110,7 +115,7 @@
 
   <footer>
     <div class="container">
-      WAHULL LLC © 2026 Wahull LLC. All Rights Reserved. • <a href="mailto:wahull.ent@gmail.com">wahull.ent@gmail.com</a>
+      WAHULL LLC © 2026 • <a href="mailto:wahull.ent@gmail.com">wahull.ent@gmail.com</a>
     </div>
   </footer>
 </body>
